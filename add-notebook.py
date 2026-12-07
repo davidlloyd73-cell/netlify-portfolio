@@ -41,6 +41,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.parse
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 TOPICS = os.path.join(REPO, "topics.html")
@@ -51,6 +52,7 @@ PALETTE = [
     ("#38bdf8", "#7c5cff"), ("#f472b6", "#22d3ee"),
 ]
 
+CONTACT = "david.lloyd2@nhs.net"
 DRIVE_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
              'stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'
              '<path d="M7 17L17 7M9 7h8v8"/></svg>')
@@ -114,7 +116,8 @@ def count_of(li: str) -> int:
 
 
 def build_li(title: str, url: str, sources: int, shared: bool) -> str:
-    pill = '<span class="shared-pill">Shared</span>' if shared else ""
+    pill = ('<span class="shared-pill">Shared</span>' if shared
+            else '<span class="private-pill">Private</span>')
     unit = "source" if sources == 1 else "sources"
     return (f'<li><a href="{url}" target="_blank" rel="noopener">'
             f'<span class="title">{title}{pill}</span>'
@@ -163,6 +166,7 @@ def add_new_topic(html, name, desc, drive_url, ga, gb, first_li):
     nb_block = first_li if first_li else (
         '<li style="opacity:.6;list-style:none;padding:10px 14px;">'
         '<span class="title">No notebooks yet</span></li>')
+    subject = urllib.parse.quote(f"Access to {norm(name)} research")
     article = f'''
       <article class="topic" style="--g-a:{ga}; --g-b:{gb};">
         <div class="thumb"><h2>{name}</h2></div>
@@ -172,7 +176,10 @@ def add_new_topic(html, name, desc, drive_url, ga, gb, first_li):
           <ul class="notebooks">
             {nb_block}
           </ul>
-          <a class="drive-link" href="{drive_url}" target="_blank" rel="noopener">Open in Drive {DRIVE_SVG}</a>
+          <div class="actions">
+            <a class="drive-link" href="mailto:{CONTACT}?subject={subject}">Ask for access</a>
+            <a class="drive-secondary" href="{drive_url}" target="_blank" rel="noopener">Drive folder (private)</a>
+          </div>
         </div>
       </article>
 '''

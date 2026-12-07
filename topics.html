@@ -258,6 +258,36 @@
     text-transform: uppercase;
     vertical-align: middle;
   }
+  .private-pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: auto;
+  }
+  .actions .drive-link { margin-top: 0; }
+  .drive-secondary {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .drive-secondary:hover { color: var(--text); }
+  .note a { color: var(--text); }
   .drive-link {
     display: inline-flex;
     align-items: center;
@@ -324,10 +354,10 @@
     <header class="hero">
       <span class="eyebrow">Active Research</span>
       <h1>Topics we're digging into</h1>
-      <p class="lede">Five live work-streams in Google Drive, each backed by a NotebookLM knowledge base. Drive holds the working documents; the notebooks hold the source library Claude and Gemini can search and reason over.</p>
+      <p class="lede">Research work-streams, each with a source library in Google NotebookLM and working documents in Google Drive. This page describes the work; the libraries themselves are shared on request.</p>
     </header>
 
-    <p class="note">NotebookLM links open in Google NotebookLM and require sign-in to the owning Google account. Shared notebooks are tagged <span class="shared-pill">Shared</span>.</p>
+    <p class="note">The notebook and Drive links need a Google sign-in and only open for people they have been shared with. Notebooks tagged <span class="shared-pill">Shared</span> have been shared with colleagues; those tagged <span class="private-pill">Private</span> and the Drive folders are David's working copies. To ask for access, email <a href="mailto:david.lloyd2@nhs.net">david.lloyd2@nhs.net</a>.</p>
 
     <main class="grid">
 
@@ -339,9 +369,12 @@
           <ul class="notebooks">
             <li><a href="https://notebooklm.google.com/notebook/5f478b38-1d27-4052-8e51-b2ccfec0a6be" target="_blank" rel="noopener"><span class="title">Triadic Care: Governing Generative AI in Clinical Consultations<span class="shared-pill">Shared</span></span><span class="meta">81 sources</span></a></li>
             <li><a href="https://notebooklm.google.com/notebook/17b39af0-3eed-4473-ada6-4b5819ed85a1" target="_blank" rel="noopener"><span class="title">Triadic Care: Governance for AI in Medicine<span class="shared-pill">Shared</span></span><span class="meta">26 sources</span></a></li>
-            <li><a href="https://notebooklm.google.com/notebook/7a7b4023-d7bf-46e1-b597-42a6f0ee3ac2" target="_blank" rel="noopener"><span class="title">AI-Integrated Clinical Consultation and Patient Summary Record</span><span class="meta">5 sources</span></a></li>
+            <li><a href="https://notebooklm.google.com/notebook/7a7b4023-d7bf-46e1-b597-42a6f0ee3ac2" target="_blank" rel="noopener"><span class="title">AI-Integrated Clinical Consultation and Patient Summary Record<span class="private-pill">Private</span></span><span class="meta">5 sources</span></a></li>
           </ul>
-          <a class="drive-link" href="https://drive.google.com/drive/project/14KMvVEKVqXW18TMJvM8DBKf5tAhNKjH_" target="_blank" rel="noopener">Open in Drive <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <div class="actions">
+            <a class="drive-link" href="mailto:david.lloyd2@nhs.net?subject=Access%20to%20Triadic%20Care%20research">Ask for access</a>
+            <a class="drive-secondary" href="https://drive.google.com/drive/project/14KMvVEKVqXW18TMJvM8DBKf5tAhNKjH_" target="_blank" rel="noopener">Drive folder (private)</a>
+          </div>
         </div>
       </article>
 
@@ -352,10 +385,13 @@
           <h3>NotebookLM knowledge bases</h3>
           <ul class="notebooks">
             <li><a href="https://notebooklm.google.com/notebook/f204baf5-9dd0-4bb4-a70d-667ddb6f5938" target="_blank" rel="noopener"><span class="title">The Ridgeway Surgery Palliative Care Clinical Pathway<span class="shared-pill">Shared</span></span><span class="meta">43 sources</span></a></li>
-            <li><a href="https://notebooklm.google.com/notebook/0a461609-2fc8-4c59-aab9-63a13cefd2f9" target="_blank" rel="noopener"><span class="title">A Good Death at the Ridgeway Surgery</span><span class="meta">27 sources</span></a></li>
+            <li><a href="https://notebooklm.google.com/notebook/0a461609-2fc8-4c59-aab9-63a13cefd2f9" target="_blank" rel="noopener"><span class="title">A Good Death at the Ridgeway Surgery<span class="private-pill">Private</span></span><span class="meta">27 sources</span></a></li>
             <li><a href="https://notebooklm.google.com/notebook/75b6f479-686c-409f-801e-aaf31ae71044" target="_blank" rel="noopener"><span class="title">A Good Ridgeway Death<span class="shared-pill">Shared</span></span><span class="meta">11 sources</span></a></li>
           </ul>
-          <a class="drive-link" href="https://drive.google.com/drive/project/1y9P215Exow0fE5wbzwrE4VxWRwhbvm3B" target="_blank" rel="noopener">Open in Drive <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <div class="actions">
+            <a class="drive-link" href="mailto:david.lloyd2@nhs.net?subject=Access%20to%20Palliative%20Care%20research">Ask for access</a>
+            <a class="drive-secondary" href="https://drive.google.com/drive/project/1y9P215Exow0fE5wbzwrE4VxWRwhbvm3B" target="_blank" rel="noopener">Drive folder (private)</a>
+          </div>
         </div>
       </article>
 
@@ -365,9 +401,12 @@
           <p>Modernising community management of schizophrenia in primary care — proactive use of long-acting injectables, relapse prevention, physical-health co-management, and narrowing the mortality gap for people with severe mental illness.</p>
           <h3>NotebookLM knowledge bases</h3>
           <ul class="notebooks">
-            <li><a href="https://notebooklm.google.com/notebook/02297546-e11f-409a-b24a-fe5324fc8c05" target="_blank" rel="noopener"><span class="title">Schizophrenia</span><span class="meta">125 sources</span></a></li>
+            <li><a href="https://notebooklm.google.com/notebook/02297546-e11f-409a-b24a-fe5324fc8c05" target="_blank" rel="noopener"><span class="title">Schizophrenia<span class="private-pill">Private</span></span><span class="meta">125 sources</span></a></li>
           </ul>
-          <a class="drive-link" href="https://drive.google.com/drive/project/14hbeqRQ6l-DlIts1wA6ki5QrZSdEDjJB" target="_blank" rel="noopener">Open in Drive <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <div class="actions">
+            <a class="drive-link" href="mailto:david.lloyd2@nhs.net?subject=Access%20to%20Schizophrenia%20in%20the%20Community%20research">Ask for access</a>
+            <a class="drive-secondary" href="https://drive.google.com/drive/project/14hbeqRQ6l-DlIts1wA6ki5QrZSdEDjJB" target="_blank" rel="noopener">Drive folder (private)</a>
+          </div>
         </div>
       </article>
 
@@ -377,13 +416,16 @@
           <p>A position paper and prototype for a post-EMIS NHS clinical system — cooperatively-owned shared records combined with on-premise AI inference, so patient data never leaves the practice and clinicians stay in control of the technology stack.</p>
           <h3>NotebookLM knowledge bases</h3>
           <ul class="notebooks">
-            <li><a href="https://notebooklm.google.com/notebook/01e4dda9-3d18-47c8-b7a2-82d99716e2cf" target="_blank" rel="noopener"><span class="title">The Medicus Acquisition and the Future of British Primary Care</span><span class="meta">49 sources</span></a></li>
-            <li><a href="https://notebooklm.google.com/notebook/d86007ae-2fb8-493e-8ee1-005fce775c8a" target="_blank" rel="noopener"><span class="title">The 2026 NHS Primary Care AI Roadmap</span><span class="meta">34 sources</span></a></li>
-            <li><a href="https://notebooklm.google.com/notebook/8e175eff-251c-4a8b-82ec-f7e1b0d58fc2" target="_blank" rel="noopener"><span class="title">Mastering Local AI with LM Studio</span><span class="meta">27 sources</span></a></li>
-            <li><a href="https://notebooklm.google.com/notebook/2e80a316-d890-4006-992c-daa1143c3337" target="_blank" rel="noopener"><span class="title">Critical Appraisal of LLM Performance in Medical Reasoning</span><span class="meta">5 sources</span></a></li>
-            <li><a href="https://notebooklm.google.com/notebook/16da1faf-42db-4235-b31c-046da29a097a" target="_blank" rel="noopener"><span class="title">Clinical Diagnostic AI Collaboration Protocol</span><span class="meta">1 source</span></a></li>
+            <li><a href="https://notebooklm.google.com/notebook/01e4dda9-3d18-47c8-b7a2-82d99716e2cf" target="_blank" rel="noopener"><span class="title">The Medicus Acquisition and the Future of British Primary Care<span class="private-pill">Private</span></span><span class="meta">49 sources</span></a></li>
+            <li><a href="https://notebooklm.google.com/notebook/d86007ae-2fb8-493e-8ee1-005fce775c8a" target="_blank" rel="noopener"><span class="title">The 2026 NHS Primary Care AI Roadmap<span class="private-pill">Private</span></span><span class="meta">34 sources</span></a></li>
+            <li><a href="https://notebooklm.google.com/notebook/8e175eff-251c-4a8b-82ec-f7e1b0d58fc2" target="_blank" rel="noopener"><span class="title">Mastering Local AI with LM Studio<span class="private-pill">Private</span></span><span class="meta">27 sources</span></a></li>
+            <li><a href="https://notebooklm.google.com/notebook/2e80a316-d890-4006-992c-daa1143c3337" target="_blank" rel="noopener"><span class="title">Critical Appraisal of LLM Performance in Medical Reasoning<span class="private-pill">Private</span></span><span class="meta">5 sources</span></a></li>
+            <li><a href="https://notebooklm.google.com/notebook/16da1faf-42db-4235-b31c-046da29a097a" target="_blank" rel="noopener"><span class="title">Clinical Diagnostic AI Collaboration Protocol<span class="private-pill">Private</span></span><span class="meta">1 source</span></a></li>
           </ul>
-          <a class="drive-link" href="https://drive.google.com/drive/project/1D7XTOxuZ8FoTAb_76XLo2KQdHAGDa-gF" target="_blank" rel="noopener">Open in Drive <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <div class="actions">
+            <a class="drive-link" href="mailto:david.lloyd2@nhs.net?subject=Access%20to%20Post-EMIS%20research">Ask for access</a>
+            <a class="drive-secondary" href="https://drive.google.com/drive/project/1D7XTOxuZ8FoTAb_76XLo2KQdHAGDa-gF" target="_blank" rel="noopener">Drive folder (private)</a>
+          </div>
         </div>
       </article>
 
@@ -395,7 +437,10 @@
           <ul class="notebooks">
             <li><a href="https://notebooklm.google.com/notebook/b78be1b8-7553-4b20-8ea4-ea29d8882415" target="_blank" rel="noopener"><span class="title">SleepWell<span class="shared-pill">Shared</span></span><span class="meta">68 sources</span></a></li>
           </ul>
-          <a class="drive-link" href="https://drive.google.com/drive/project/1fdcdKZsuPEGBt4NpiofS_ti49M26gCsL" target="_blank" rel="noopener">Open in Drive <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <div class="actions">
+            <a class="drive-link" href="mailto:david.lloyd2@nhs.net?subject=Access%20to%20SleepWell%20research">Ask for access</a>
+            <a class="drive-secondary" href="https://drive.google.com/drive/project/1fdcdKZsuPEGBt4NpiofS_ti49M26gCsL" target="_blank" rel="noopener">Drive folder (private)</a>
+          </div>
         </div>
       </article>
 
