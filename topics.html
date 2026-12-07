@@ -196,7 +196,7 @@
     opacity: 0.92;
   }
   .body h3 {
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -238,7 +238,7 @@
     line-height: 1.35;
   }
   .notebooks .meta {
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     color: var(--muted);
     font-family: 'SF Mono', Menlo, Consolas, monospace;
     white-space: nowrap;
@@ -246,7 +246,7 @@
   }
   .shared-pill {
     display: inline-block;
-    font-size: 0.6rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     color: #34d399;
@@ -307,6 +307,10 @@
     .body { padding: 20px 22px 22px; }
     nav.topnav { margin-bottom: 40px; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .card:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -314,7 +318,7 @@
     <nav class="topnav">
       <a href="index.html">Apps</a>
       <a href="topics.html" class="active">Research Topics</a>
-      <a href="tools.html">Tools &amp; MCPs</a>
+      <a href="tools.html">Tools for Claude</a>
     </nav>
 
     <header class="hero">
