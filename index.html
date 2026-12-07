@@ -4,6 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>David Lloyd · Project Portfolio</title>
+<meta name="description" content="Web apps, service proposals and write-ups by David Lloyd, an NHS GP in Harrow: clinical AI tools, practice simulators, and a few family and creative projects." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Things we've built · David Lloyd" />
+<meta property="og:description" content="Web apps, service proposals and write-ups by David Lloyd, an NHS GP in Harrow: clinical AI tools, practice simulators, and a few family and creative projects." />
+<meta property="og:url" content="https://things-we-have-built.netlify.app/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -188,7 +194,7 @@
     gap: 6px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--text);
+    color: #05070d;
     background: linear-gradient(135deg, var(--g-a), var(--g-b));
     padding: 8px 14px;
     border-radius: 999px;
@@ -202,6 +208,19 @@
   .card:hover .visit svg { transform: translate(2px, -2px); }
   .card:hover .visit {
     box-shadow: 0 8px 24px -8px var(--g-a);
+  }
+  .card.static { cursor: default; }
+  .card.static:hover {
+    transform: none;
+    background: var(--card);
+    border-color: var(--border);
+    box-shadow: none;
+  }
+  .card.static:hover::before { opacity: 0; }
+  .url.label {
+    max-width: none;
+    white-space: normal;
+    overflow: visible;
   }
   footer.foot {
     margin-top: 80px;
@@ -258,20 +277,20 @@
       <a href="tools.html">Tools &amp; MCPs</a>
     </nav>
     <header class="hero">
-      <span class="eyebrow">Live Projects</span>
+      <span class="eyebrow">Projects</span>
       <h1>Things we've built</h1>
-      <p class="lede">A working collection of web apps spanning clinical tools, family utilities, and creative experiments — each one shipped and live.</p>
+      <p class="lede">A working collection of web apps, proposals and write-ups spanning clinical tools, family utilities, and creative experiments — most are live, a few are in preview or available on request.</p>
     </header>
 
     <main class="grid">
 
-      <div class="card" style="--g-a:#4A90DC; --g-b:#1A9E86; cursor:default;">
+      <div class="card static" style="--g-a:#4A90DC; --g-b:#1A9E86;">
         <div class="shot" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0b1533,#4A90DC 55%,#C2811F);font-size:48px;">🌙</div>
         <span class="badge"><span class="dot"></span>Clinical · Service Proposal</span>
         <h2>SleepWell Harrow</h2>
         <p>A GP-led community service for obstructive sleep apnoea — <strong>diagnosis and treatment</strong> in a single pathway: GP referral → AcuPebble home sleep study → automated diagnosis → CPAP initiation → telemonitored follow-up, in 2–4 weeks instead of ~9 months. An active commissioning proposal to the West and North London ICB.</p>
         <div class="footer">
-          <span class="url">🔒 Available on application</span>
+          <span class="url label">🔒 Available on application</span>
         </div>
       </div>
 

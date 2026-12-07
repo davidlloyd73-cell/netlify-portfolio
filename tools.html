@@ -4,6 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>David Lloyd · Tools &amp; MCPs</title>
+<meta name="description" content="Tools and Model Context Protocol servers by David Lloyd that give Claude live access to UK clinical evidence and local referral pathways." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Tools &amp; MCPs · David Lloyd" />
+<meta property="og:description" content="Tools and Model Context Protocol servers by David Lloyd that give Claude live access to UK clinical evidence and local referral pathways." />
+<meta property="og:url" content="https://things-we-have-built.netlify.app/tools" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -188,7 +194,7 @@
     gap: 6px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--text);
+    color: #05070d;
     background: linear-gradient(135deg, var(--g-a), var(--g-b));
     padding: 8px 14px;
     border-radius: 999px;
@@ -202,6 +208,19 @@
   .card:hover .visit svg { transform: translate(2px, -2px); }
   .card:hover .visit {
     box-shadow: 0 8px 24px -8px var(--g-a);
+  }
+  .card.static { cursor: default; }
+  .card.static:hover {
+    transform: none;
+    background: var(--card);
+    border-color: var(--border);
+    box-shadow: none;
+  }
+  .card.static:hover::before { opacity: 0; }
+  .url.label {
+    max-width: none;
+    white-space: normal;
+    overflow: visible;
   }
   footer.foot {
     margin-top: 80px;
@@ -276,16 +295,15 @@
         </div>
       </a>
 
-      <a class="card" href="https://github.com/davidlloyd73-cell/referral-kit" target="_blank" rel="noopener" style="--g-a:#34d399; --g-b:#7c5cff;">
+      <div class="card static" style="--g-a:#34d399; --g-b:#7c5cff;">
         <div class="shot" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#34d399,#7c5cff);font-size:48px;">🧭</div>
         <span class="badge"><span class="dot"></span>Clinical · Local RAG + MCP</span>
         <h2>Referral Kit</h2>
         <p>A fully-local assistant over your own folder of GP referral pathways. <strong>Ask</strong> "where do I refer this?", <strong>Check</strong> a draft letter for what's missing or would get it rejected, or run a coverage <strong>Gaps</strong> report — every answer cited to the exact source document. Runs entirely on-device (Ollama + ChromaDB), so nothing about a patient leaves the machine. Ships an MCP server for Claude Desktop / Cowork, plus a watcher that flags new NW London ICB pathways not yet in your collection.</p>
         <div class="footer">
-          <span class="url">github.com/davidlloyd73-cell/referral-kit</span>
-          <span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          <span class="url label">🔒 Available on request</span>
         </div>
-      </a>
+      </div>
 
     </main>
 
