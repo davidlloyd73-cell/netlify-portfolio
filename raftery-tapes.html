@@ -307,6 +307,10 @@
   .status-note strong { color: var(--text); }
   .backlink { display:inline-block; margin-bottom: 8px; color: var(--muted); text-decoration: none; font-size: 0.85rem; }
   .backlink:hover { color: var(--text); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .card:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -314,7 +318,7 @@
     <nav class="topnav">
       <a href="index.html">Apps</a>
       <a href="topics.html">Research Topics</a>
-      <a href="tools.html">Tools &amp; MCPs</a>
+      <a href="tools.html">Tools for Claude</a>
     </nav>
 
     <header class="hero">

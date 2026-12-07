@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>David Lloyd · Tools &amp; MCPs</title>
+<title>David Lloyd · Tools for Claude</title>
 <meta name="description" content="Tools and Model Context Protocol servers by David Lloyd that give Claude live access to UK clinical evidence and local referral pathways." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Tools &amp; MCPs · David Lloyd" />
+<meta property="og:title" content="Tools for Claude · David Lloyd" />
 <meta property="og:description" content="Tools and Model Context Protocol servers by David Lloyd that give Claude live access to UK clinical evidence and local referral pathways." />
 <meta property="og:url" content="https://things-we-have-built.netlify.app/tools" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E">
@@ -268,6 +268,10 @@
     .shot { width: calc(100% + 44px); margin: 0 -22px 18px; }
     .url { max-width: 140px; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .card:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -275,11 +279,11 @@
     <nav class="topnav">
       <a href="index.html">Apps</a>
       <a href="topics.html">Research Topics</a>
-      <a href="tools.html" class="active">Tools &amp; MCPs</a>
+      <a href="tools.html" class="active">Tools for Claude</a>
     </nav>
     <header class="hero">
       <span class="eyebrow">Developer Tools</span>
-      <h1>Tools &amp; MCPs</h1>
+      <h1>Tools for Claude</h1>
       <p class="lede">Servers and tools that extend what Claude can do — Model Context Protocol servers and helpers that plug live data and capabilities straight into the model.</p>
     </header>
 
