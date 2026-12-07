@@ -159,7 +159,7 @@
     background: linear-gradient(135deg, var(--g-a), var(--g-b));
     box-shadow: 0 0 8px var(--g-a);
   }
-  .card h2 {
+  .card h3 {
     font-size: 1.35rem;
     font-weight: 700;
     margin: 0 0 10px;
@@ -223,6 +223,39 @@
     white-space: normal;
     overflow: visible;
   }
+  nav.jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: -24px auto 48px;
+    max-width: 820px;
+  }
+  nav.jump a {
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  nav.jump a:hover { background: var(--card-hover); border-color: var(--border-hover); }
+  .group { margin-bottom: 64px; scroll-margin-top: 24px; }
+  .group:last-child { margin-bottom: 0; }
+  .group-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+  }
+  .group-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0 0 24px;
+  }
   footer.foot {
     margin-top: 80px;
     text-align: center;
@@ -283,12 +316,24 @@
       <p class="lede">A working collection of web apps, proposals and write-ups spanning clinical tools, family utilities, and creative experiments — most are live, a few are in preview or available on request.</p>
     </header>
 
-    <main class="grid">
+    <nav class="jump" aria-label="Sections on this page">
+      <a href="#services">Services and system design</a>
+      <a href="#clinical">Clinical tools and simulators</a>
+      <a href="#listen-read">Listening and reading</a>
+      <a href="#family">Family, business and play</a>
+    </nav>
+
+    <main>
+
+      <section class="group" id="services">
+        <h2 class="group-title">Services and system design</h2>
+        <p class="group-desc">Proposals and designs for how care and GP IT could be organised.</p>
+        <div class="grid">
 
       <div class="card static" style="--g-a:#4A90DC; --g-b:#1A9E86;">
         <div class="shot" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0b1533,#4A90DC 55%,#C2811F);font-size:48px;">🌙</div>
         <span class="badge"><span class="dot"></span>Clinical · Service Proposal</span>
-        <h2>SleepWell Harrow</h2>
+        <h3>SleepWell Harrow</h3>
         <p>A GP-led community service for obstructive sleep apnoea — <strong>diagnosis and treatment</strong> in a single pathway: GP referral → AcuPebble home sleep study → automated diagnosis → CPAP initiation → telemonitored follow-up, in 2–4 weeks instead of ~9 months. An active commissioning proposal to the West and North London ICB.</p>
         <div class="footer">
           <span class="url label">🔒 Available on application · <a href="mailto:david.lloyd2@nhs.net?subject=SleepWell%20Harrow">email David</a></span>
@@ -298,7 +343,7 @@
       <a class="card" href="https://nhs-gp-it-ai-infrastructure-model.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#7c5cff; --g-b:#34d399;">
         <img class="shot" src="screenshots/nhs-gp-it-infrastructure.svg" alt="NHS GP IT infrastructure map" loading="lazy" onerror="this.style.display='none'">
         <span class="badge"><span class="dot"></span>Clinical · AI Infrastructure</span>
-        <h2>NHS GP IT — Infrastructure Model</h2>
+        <h3>NHS GP IT — Infrastructure Model</h3>
         <p>An interactive map of a post-EMIS AI infrastructure for one GP practice: four governed layers, a <strong>cloud assurance harness</strong> that benchmarks the local model on synthetic data, and <strong>Refer-to</strong>, a service-owned referral directory. Companion to the <em>After EMIS</em> paper.</p>
         <div class="footer">
           <span class="url">nhs-gp-it-ai-infrastructure-model.netlify.app</span>
@@ -309,7 +354,7 @@
       <a class="card" href="https://post-emis-mockup.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#7c5cff; --g-b:#22d3ee;">
         <img class="shot" src="screenshots/post-emis.jpg" alt="Post-EMIS Mockup interface" loading="lazy">
         <span class="badge"><span class="dot"></span>Clinical · Concept</span>
-        <h2>Post-EMIS Mockup</h2>
+        <h3>Post-EMIS Mockup</h3>
         <p>Animated walkthrough of a post-EMIS clinical system — clinically governed shared records combined with on-premise AI inference, so patient data never leaves the practice.</p>
         <div class="footer">
           <span class="url">post-emis-mockup.netlify.app</span>
@@ -317,10 +362,31 @@
         </div>
       </a>
 
+      <a class="card" href="https://we-take-blood.pages.dev/?nav=1" target="_blank" rel="noopener" style="--g-a:#ef4444; --g-b:#f472b6;">
+        <img class="shot" src="screenshots/we-take-blood.jpg" alt="We Take Blood preview gate" loading="lazy">
+        <span class="badge"><span class="dot"></span>Healthcare · Preview</span>
+        <h3>We Take Blood</h3>
+        <p>Marketing site for a community phlebotomy service — separate journeys for patients and GP practices, plus a "join us" page for clinicians. Password-gated preview while booking and applicant flows are in build.</p>
+        <p style="margin:-12px 0 18px;font-size:0.82rem;color:#e8ecf5;background:rgba(255,255,255,0.06);border:1px dashed rgba(255,255,255,0.18);padding:8px 12px;border-radius:10px;font-family:'SF Mono',Menlo,Consolas,monospace;letter-spacing:0.02em;">🔑 Password: <strong>wtb-april-2026</strong></p>
+        <div class="footer">
+          <span class="url">we-take-blood.pages.dev</span>
+          <span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+
+        <!-- /group:services -->
+        </div>
+      </section>
+
+      <section class="group" id="clinical">
+        <h2 class="group-title">Clinical tools and simulators</h2>
+        <p class="group-desc">Working tools and models for GPs and practice teams.</p>
+        <div class="grid">
+
       <a class="card" href="https://ridgewayai.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#22d3ee; --g-b:#34d399;">
         <img class="shot" src="screenshots/ridgeway-ai.jpg" alt="Ridgeway AI Tools home" loading="lazy">
         <span class="badge"><span class="dot"></span>Clinical · AI Tools</span>
-        <h2>Ridgeway AI Tools</h2>
+        <h3>Ridgeway AI Tools</h3>
         <p>Two GP productivity apps: <strong>RefGP</strong> turns consultation notes into professional referral letters, and <strong>RateConsult</strong> grades consultations against RCGP quality standards.</p>
         <div class="footer">
           <span class="url">ridgewayai.netlify.app</span>
@@ -331,7 +397,7 @@
       <a class="card" href="https://diagnostic-teammate.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#f472b6; --g-b:#7c5cff;">
         <img class="shot" src="screenshots/diagnostic-teammate.jpg" alt="Diagnostic Teammate case input" loading="lazy">
         <span class="badge"><span class="dot"></span>Clinical · Decision Support</span>
-        <h2>Diagnostic Teammate</h2>
+        <h3>Diagnostic Teammate</h3>
         <p>Structured clinician–AI collaboration: both parties form independent diagnostic assessments, then reconcile. Explicit attribution of who suggested what, plus patient-friendly summaries.</p>
         <div class="footer">
           <span class="url">diagnostic-teammate.netlify.app</span>
@@ -339,46 +405,24 @@
         </div>
       </a>
 
-      <a class="card" href="https://ridgewayhealthwalkpodcast.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#34d399; --g-b:#fbbf24;">
-        <img class="shot" src="screenshots/health-walk-podcast.jpg" alt="Ridgeway Health Walk Podcast" loading="lazy">
-        <span class="badge"><span class="dot"></span>Health · Podcast</span>
-        <h2>Ridgeway Health Walk Podcast</h2>
-        <p>A GP-guided walking podcast for clear health education, steady movement, and a bit of company on the path. Listen while you walk at conversational pace.</p>
+      <a class="card" href="https://signpost-live-demo-htdyvl.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#f472b6; --g-b:#22d3ee;">
+        <img class="shot" src="screenshots/signpost-live.jpg" alt="Signpost Live" loading="lazy">
+        <span class="badge"><span class="dot"></span>Clinical · Demo</span>
+        <h3>Signpost Live</h3>
+        <p>AI-triaged, multi-channel NHS e-RS referral decision-support demo — suggests & ranks specialties; the GP decides. Mock data.</p>
         <div class="footer">
-          <span class="url">ridgewayhealthwalkpodcast.netlify.app</span>
+          <span class="url">signpost-live-demo-htdyvl.netlify.app</span>
           <span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
         </div>
       </a>
 
-      <a class="card" href="https://dlinvoicegenerator.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#fbbf24; --g-b:#f472b6;">
-        <img class="shot" src="screenshots/invoice-generator.jpg" alt="AI Invoice Generator" loading="lazy">
-        <span class="badge"><span class="dot"></span>Business · Tool</span>
-        <h2>DL Invoice Generator</h2>
-        <p>Create professional invoices fast — type or speak the details, customise branding and line items, then print, save as PDF, or email straight from the page.</p>
+      <a class="card" href="https://wsicanon.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#38bdf8; --g-b:#7c5cff;">
+        <img class="shot" src="screenshots/wsic-anonymiser.jpg" alt="WSIC Anonymiser interface" loading="lazy">
+        <span class="badge"><span class="dot"></span>Clinical · Privacy</span>
+        <h3>WSIC Anonymiser</h3>
+        <p>Pseudonymises NHS numbers and redacts patient identifiers in WSIC, Tableau, and CSV exports — fully client-side, so the underlying data never leaves the browser.</p>
         <div class="footer">
-          <span class="url">dlinvoicegenerator.netlify.app</span>
-          <span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-        </div>
-      </a>
-
-      <a class="card" href="https://family-corkboard.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#f472b6; --g-b:#22d3ee;">
-        <img class="shot" src="screenshots/family-corkboard.jpg" alt="Family Corkboard weekly diary" loading="lazy">
-        <span class="badge"><span class="dot"></span>Family · Utility</span>
-        <h2>Family Corkboard</h2>
-        <p>Passcode-protected shared board for the household — pin photos, videos, voice notes, and a weekly family diary that tracks who's doing what, when.</p>
-        <div class="footer">
-          <span class="url">family-corkboard.netlify.app</span>
-          <span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-        </div>
-      </a>
-
-      <a class="card" href="https://bridge-four-1.onrender.com?nav=1" target="_blank" rel="noopener" style="--g-a:#7c5cff; --g-b:#f472b6;">
-        <img class="shot" src="screenshots/bridge-four.jpg" alt="Bridge Four lobby" loading="lazy">
-        <span class="badge"><span class="dot"></span>Game · AI</span>
-        <h2>Bridge Four</h2>
-        <p>Real-time online bridge with a Claude-powered AI partner and opponents. React + Express + Socket.IO, full bidding and play with conversational explanations from the bots.</p>
-        <div class="footer">
-          <span class="url">bridge-four-1.onrender.com</span>
+          <span class="url">wsicanon.netlify.app</span>
           <span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
         </div>
       </a>
@@ -386,7 +430,7 @@
       <a class="card" href="https://davidlloyd73-cell.github.io/gp-population-simulator/?nav=1" target="_blank" rel="noopener" style="--g-a:#34d399; --g-b:#7c5cff;">
         <img class="shot" src="screenshots/gp-simulator.jpg" alt="GP Population Simulator" loading="lazy">
         <span class="badge"><span class="dot"></span>Clinical · Simulation</span>
-        <h2>GP Population Simulator</h2>
+        <h3>GP Population Simulator</h3>
         <p>Educational tool modelling a 10,000-patient GP practice. Adjust demographics, ethnicity profiles, and clinical interventions, then watch the impact on mortality, disease prevalence, and health-equity gaps over time.</p>
         <div class="footer">
           <span class="url">davidlloyd73-cell.github.io/gp-population-simulator</span>
@@ -397,7 +441,7 @@
       <a class="card" href="https://gp-surgery-simulator.streamlit.app/?nav=1" target="_blank" rel="noopener" style="--g-a:#38bdf8; --g-b:#34d399;">
         <img class="shot" src="screenshots/gp-surgery-simulator.jpg" alt="GP Surgery Simulator dashboard" loading="lazy">
         <span class="badge"><span class="dot"></span>Clinical · Simulation</span>
-        <h2>GP Surgery Simulator</h2>
+        <h3>GP Surgery Simulator</h3>
         <p>Discrete-event model of one English GP practice across a year. Set staffing, the triage model, AI adoption and continuity policy, then watch ~80,000 synthetic patient contacts flow through the appointment book — laying bare the continuity-vs-access trade-off. All data synthetic.</p>
         <div class="footer">
           <span class="url">gp-surgery-simulator.streamlit.app</span>
@@ -405,48 +449,33 @@
         </div>
       </a>
 
-      <a class="card" href="https://we-take-blood.pages.dev/?nav=1" target="_blank" rel="noopener" style="--g-a:#ef4444; --g-b:#f472b6;">
-        <img class="shot" src="screenshots/we-take-blood.jpg" alt="We Take Blood preview gate" loading="lazy">
-        <span class="badge"><span class="dot"></span>Healthcare · Preview</span>
-        <h2>We Take Blood</h2>
-        <p>Marketing site for a community phlebotomy service — separate journeys for patients and GP practices, plus a "join us" page for clinicians. Password-gated preview while booking and applicant flows are in build.</p>
-        <p style="margin:-12px 0 18px;font-size:0.82rem;color:#e8ecf5;background:rgba(255,255,255,0.06);border:1px dashed rgba(255,255,255,0.18);padding:8px 12px;border-radius:10px;font-family:'SF Mono',Menlo,Consolas,monospace;letter-spacing:0.02em;">🔑 Password: <strong>wtb-april-2026</strong></p>
+        <!-- /group:clinical -->
+        </div>
+      </section>
+
+      <section class="group" id="listen-read">
+        <h2 class="group-title">Listening and reading</h2>
+        <p class="group-desc">A podcast, a daily brief and a written enquiry.</p>
+        <div class="grid">
+
+      <a class="card" href="https://ridgewayhealthwalkpodcast.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#34d399; --g-b:#fbbf24;">
+        <img class="shot" src="screenshots/health-walk-podcast.jpg" alt="Ridgeway Health Walk Podcast" loading="lazy">
+        <span class="badge"><span class="dot"></span>Health · Podcast</span>
+        <h3>Ridgeway Health Walk Podcast</h3>
+        <p>A GP-guided walking podcast for clear health education, steady movement, and a bit of company on the path. Listen while you walk at conversational pace.</p>
         <div class="footer">
-          <span class="url">we-take-blood.pages.dev</span>
+          <span class="url">ridgewayhealthwalkpodcast.netlify.app</span>
           <span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
         </div>
       </a>
-
-      <a class="card" href="https://wsicanon.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#38bdf8; --g-b:#7c5cff;">
-        <img class="shot" src="screenshots/wsic-anonymiser.jpg" alt="WSIC Anonymiser interface" loading="lazy">
-        <span class="badge"><span class="dot"></span>Clinical · Privacy</span>
-        <h2>WSIC Anonymiser</h2>
-        <p>Pseudonymises NHS numbers and redacts patient identifiers in WSIC, Tableau, and CSV exports — fully client-side, so the underlying data never leaves the browser.</p>
-        <div class="footer">
-          <span class="url">wsicanon.netlify.app</span>
-          <span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-        </div>
-      </a>
-
 
       <a class="card" href="https://davids-ai-brief.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#34d399; --g-b:#fbbf24;">
         <div class="shot" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#34d399,#fbbf24);font-size:48px;">🪄</div>
         <span class="badge"><span class="dot"></span>News · Self-updating</span>
-        <h2>David's AI Daily Brief</h2>
+        <h3>David's AI Daily Brief</h3>
         <p>Self-updating daily distillation of The AI Daily Brief podcast — readable page, three-minute spoken edition with podcast feed, an opposing-source synthesis from Ed Zitron's Better Offline, and a GP's Corner for the NHS. Rebuilds itself every morning at 7.</p>
         <div class="footer">
           <span class="url">davids-ai-brief.netlify.app</span>
-          <span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-        </div>
-      </a>
-
-      <a class="card" href="https://signpost-live-demo-htdyvl.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#f472b6; --g-b:#22d3ee;">
-        <img class="shot" src="screenshots/signpost-live.jpg" alt="Signpost Live" loading="lazy">
-        <span class="badge"><span class="dot"></span>Clinical · Demo</span>
-        <h2>Signpost Live</h2>
-        <p>AI-triaged, multi-channel NHS e-RS referral decision-support demo — suggests & ranks specialties; the GP decides. Mock data.</p>
-        <div class="footer">
-          <span class="url">signpost-live-demo-htdyvl.netlify.app</span>
           <span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
         </div>
       </a>
@@ -455,13 +484,59 @@
         <div class="shot" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fbbf24,#38bdf8);font-size:48px;">📼</div>
         <span class="badge"><span class="dot"></span>Data archaeology</span>
         <span class="badge"><span class="dot"></span>Open enquiry · Aug 2026</span>
-        <h2>The Raftery Tapes</h2>
+        <h3>The Raftery Tapes</h3>
         <p>Tracing 1970s continuous intra-arterial blood pressure recordings — 24-hour arterial waveforms on magnetic tape, at a resolution nobody could exploit at the time.</p>
         <div class="footer">
           <span class="url">Written enquiry</span>
           <span class="visit">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
         </div>
       </a>
+
+        <!-- /group:listen-read -->
+        </div>
+      </section>
+
+      <section class="group" id="family">
+        <h2 class="group-title">Family, business and play</h2>
+        <p class="group-desc">Things built for home, for invoicing and for fun.</p>
+        <div class="grid">
+
+      <a class="card" href="https://family-corkboard.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#f472b6; --g-b:#22d3ee;">
+        <img class="shot" src="screenshots/family-corkboard.jpg" alt="Family Corkboard weekly diary" loading="lazy">
+        <span class="badge"><span class="dot"></span>Family · Utility</span>
+        <h3>Family Corkboard</h3>
+        <p>Passcode-protected shared board for the household — pin photos, videos, voice notes, and a weekly family diary that tracks who's doing what, when.</p>
+        <div class="footer">
+          <span class="url">family-corkboard.netlify.app</span>
+          <span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card" href="https://dlinvoicegenerator.netlify.app?nav=1" target="_blank" rel="noopener" style="--g-a:#fbbf24; --g-b:#f472b6;">
+        <img class="shot" src="screenshots/invoice-generator.jpg" alt="AI Invoice Generator" loading="lazy">
+        <span class="badge"><span class="dot"></span>Business · Tool</span>
+        <h3>DL Invoice Generator</h3>
+        <p>Create professional invoices fast — type or speak the details, customise branding and line items, then print, save as PDF, or email straight from the page.</p>
+        <div class="footer">
+          <span class="url">dlinvoicegenerator.netlify.app</span>
+          <span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card" href="https://bridge-four-1.onrender.com?nav=1" target="_blank" rel="noopener" style="--g-a:#7c5cff; --g-b:#f472b6;">
+        <img class="shot" src="screenshots/bridge-four.jpg" alt="Bridge Four lobby" loading="lazy">
+        <span class="badge"><span class="dot"></span>Game · AI</span>
+        <h3>Bridge Four</h3>
+        <p>Real-time online bridge with a Claude-powered AI partner and opponents. React + Express + Socket.IO, full bidding and play with conversational explanations from the bots.</p>
+        <div class="footer">
+          <span class="url">bridge-four-1.onrender.com</span>
+          <span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+
+        <!-- /group:family -->
+        </div>
+      </section>
 
     </main>
 

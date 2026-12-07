@@ -51,12 +51,13 @@ It asks for:
 2. **Live URL** — the address the app is already running at
 3. **One-line description** — what it does
 4. **Category badge** — e.g. `Clinical · Tool`, `Family · Utility`
-5. **Built with** — `streamlit`, `html`, `react`, or `other`
+5. **Section** — which of the four sections of the Apps page the card goes in (pick a number)
+6. **Built with** — `streamlit`, `html`, `react`, or `other`
 
 Then it automatically:
 
 - 📸 Screenshots the live app and saves it to `screenshots/` (800×500)
-- 🃏 Adds a matching card to `index.html` (picks the next gradient colour)
+- 🃏 Adds a matching card to the chosen section of `index.html` (picks the next gradient colour)
 - 📝 Adds a row to `OVERVIEW.md`
 - ✅ Commits, and offers to push
 - 🔙 Prints the **"← All projects" back-button snippet** for your app's
