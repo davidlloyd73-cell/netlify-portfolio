@@ -183,7 +183,7 @@ def build_card(name, url, desc, category, slug, has_shot, ga, gb) -> str:
       <a class="card" href="{link}" target="_blank" rel="noopener" style="--g-a:{ga}; --g-b:{gb};">
 {media}
         <span class="badge"><span class="dot"></span>{category}</span>
-        <h2>{name}</h2>
+        <h3>{name}</h3>
         <p>{desc}</p>
         <div class="footer">
           <span class="url">{host_of(url)}</span>
@@ -193,11 +193,39 @@ def build_card(name, url, desc, category, slug, has_shot, ga, gb) -> str:
 '''
 
 
-def insert_card(card_html: str) -> None:
+def list_groups() -> list[tuple[str, str]]:
+    """Sections on the Apps page, as (id, title) in page order."""
     html = open(INDEX, encoding="utf-8").read()
-    if "</main>" not in html:
-        sys.exit("! Could not find </main> in index.html — aborting.")
-    html = html.replace("    </main>", card_html + "\n    </main>", 1)
+    return re.findall(
+        r'<section class="group" id="([^"]+)">\s*<h2 class="group-title">(.*?)</h2>',
+        html)
+
+
+def pick_group(preset: str | None) -> str:
+    groups = list_groups()
+    if not groups:
+        sys.exit("! No sections found in index.html — aborting.")
+    ids = [g[0] for g in groups]
+    if preset:
+        if preset not in ids:
+            sys.exit(f"! Unknown section '{preset}'. Choose from: {', '.join(ids)}")
+        return preset
+    print("\nWhich section of the Apps page?")
+    for i, (_, title) in enumerate(groups, 1):
+        print(f"  {i}. {title}")
+    while True:
+        val = ask("Section number", default="1")
+        if val.isdigit() and 1 <= int(val) <= len(groups):
+            return ids[int(val) - 1]
+        print("  (pick a number from the list)")
+
+
+def insert_card(card_html: str, group: str) -> None:
+    html = open(INDEX, encoding="utf-8").read()
+    marker = f"        <!-- /group:{group} -->"
+    if marker not in html:
+        sys.exit(f"! Could not find the end of section '{group}' in index.html — aborting.")
+    html = html.replace(marker, card_html + "\n" + marker, 1)
     open(INDEX, "w", encoding="utf-8").write(html)
 
 
@@ -225,6 +253,7 @@ def main() -> None:
     ap.add_argument("--url")
     ap.add_argument("--desc")
     ap.add_argument("--category", help='e.g. "Clinical · Tool"')
+    ap.add_argument("--group", help="section id on the Apps page, e.g. clinical")
     ap.add_argument("--framework", choices=["streamlit", "html", "react", "other"])
     ap.add_argument("--no-screenshot", action="store_true")
     ap.add_argument("--push", action="store_true", help="push without asking")
@@ -237,6 +266,7 @@ def main() -> None:
         url = "https://" + url
     desc = a.desc or ask("One-line description")
     category = a.category or ask("Category badge", default="Clinical · Tool")
+    group = pick_group(a.group)
     framework = a.framework or ask(
         "Built with? (streamlit/html/react/other)", default="other").lower()
 
@@ -249,7 +279,7 @@ def main() -> None:
         # Screenshot the bare URL (clean shot, no nav pill in the thumbnail).
         has_shot = screenshot(url, os.path.join(SHOTS, f"{slug}.jpg"))
 
-    insert_card(build_card(name, url, desc, category, slug, has_shot, ga, gb))
+    insert_card(build_card(name, url, desc, category, slug, has_shot, ga, gb), group)
     insert_overview_row(name, desc)
     print(f"\n✓ Card added to index.html and OVERVIEW.md (gradient {ga}→{gb}).")
 
