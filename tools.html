@@ -217,6 +217,7 @@
     box-shadow: none;
   }
   .card.static:hover::before { opacity: 0; }
+  .url.label a { color: var(--text); }
   .url.label {
     max-width: none;
     white-space: normal;
@@ -301,13 +302,14 @@
         <h2>Referral Kit</h2>
         <p>A fully-local assistant over your own folder of GP referral pathways. <strong>Ask</strong> "where do I refer this?", <strong>Check</strong> a draft letter for what's missing or would get it rejected, or run a coverage <strong>Gaps</strong> report — every answer cited to the exact source document. Runs entirely on-device (Ollama + ChromaDB), so nothing about a patient leaves the machine. Ships an MCP server for Claude Desktop / Cowork, plus a watcher that flags new NW London ICB pathways not yet in your collection.</p>
         <div class="footer">
-          <span class="url label">🔒 Available on request</span>
+          <span class="url label">🔒 Available on request · <a href="mailto:david.lloyd2@nhs.net?subject=Referral%20Kit">email David</a></span>
         </div>
       </div>
 
     </main>
 
     <footer class="foot">
+      <p>Questions, or want access to something? Email <a href="mailto:david.lloyd2@nhs.net">david.lloyd2@nhs.net</a></p>
       <p>Built by David Lloyd with Claude · all sites hosted on <a href="https://netlify.com" target="_blank" rel="noopener">Netlify</a></p>
     </footer>
   </div>
